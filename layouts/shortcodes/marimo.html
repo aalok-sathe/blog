@@ -1,0 +1,2 @@
+{{/* Usage: {{< marimo "my-analysis" >}} — embeds static/notebooks/my-analysis/ (a `marimo export html-wasm` folder) */}}
+<iframe src="{{ printf "notebooks/%s/" (.Get 0) | relURL }}" width="100%" height="600" loading="lazy"></iframe>

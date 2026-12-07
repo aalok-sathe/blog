@@ -1,0 +1,4 @@
+{{ define "main" }}
+<h1>Collections</h1>
+<ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="meta">{{ .Description }}</span></li>{{ end }}</ul>
+{{ end }}

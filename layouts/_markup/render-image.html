@@ -1,0 +1,19 @@
+{{- /* Every markdown image goes through here. Local jpeg/png/webp files (from the post's own folder, or from assets/)
+       are decoded, downscaled to fit params.maxImageDim, and re-encoded by Hugo, which drops EXIF/GPS metadata.
+       Originals are NOT published. Remote URLs, svg and gif pass through untouched. */ -}}
+{{- $dest := .Destination -}}
+{{- $img := "" -}}
+{{- if not (urls.Parse $dest).IsAbs -}}
+  {{- $img = .PageInner.Resources.Get $dest -}}
+  {{- if not $img }}{{ $img = resources.Get $dest }}{{ end -}}
+{{- end -}}
+{{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
+  {{- $max := site.Params.maxImageDim | default 1600 -}}
+  {{- $img = $img.Fit (printf "%dx%d" $max $max) -}}
+{{- end -}}
+{{- $src := cond (ne $img "") $img.RelPermalink ($dest | relURL) -}}
+{{- if $.Title -}}
+<figure><img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy"><figcaption>{{ $.Title }}</figcaption></figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}

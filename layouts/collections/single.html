@@ -1,0 +1,15 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{/* Auto: all posts carrying the tag named in this page's `topic:` field.
+   To hand-pick instead, use:  slugs: [trains-trails-map, other-post]  in front matter
+   and the branch below. */}}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ if .Params.slugs }}
+  {{ $want := .Params.slugs }}
+  {{ $posts = where $posts "File.ContentBaseName" "in" $want }}
+{{ else if .Params.topic }}
+  {{ $posts = where $posts "Params.tags" "intersect" (slice .Params.topic) }}
+{{ end }}
+{{ partial "postlist.html" $posts.ByDate.Reverse }}
+{{ end }}

@@ -1,0 +1,19 @@
+baseURL = "https://aalok-sathe.github.io/blog/"   # adjust to your real site URL
+locale = "en-us"
+title = "Aalok's blog"
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow raw HTML (iframes, etc.) inside markdown
+
+[params]
+  maxImageDim = 1600   # photos in posts are downscaled to fit within this many pixels (never upscaled)
+  description = "Free-form blog posts as well as custom pages."
+
+[imaging]
+  [imaging.jpeg]
+    quality = 85
+  [imaging.webp]
+    quality = 85

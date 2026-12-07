@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ if eq .Section "posts" }}<p class="meta">{{ .Date.Format "2 January 2006" }}</p>{{ end }}
+{{ .Content }}
+{{ end }}
